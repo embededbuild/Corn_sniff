@@ -1,14 +1,10 @@
-<div align="center">
+# 🌽 CORNTENNA v2
 
-# 🌽 CORNTENNA
 [ LOCAL NETWORK RECON TERMINAL ]
 
-
-*"The network talks. We just listen."*
+*"The network talks. We just listen — and now, we don't even show up as ourselves."*
 
 Built on an ESP32 because laptops are expensive and curiosity is free.
-
-</div>
 
 ---
 
@@ -32,9 +28,39 @@ Every device leaves a trail.
 
 CORNTENNA follows it.
 
+**v2 adds a twist: CORNTENNA no longer walks in wearing its real name tag.**
+
+---
+
+## What's New in v2
+
+### 🎭 MAC Address Randomization
+
+On every boot, CORNTENNA now generates a fresh, random, locally-administered MAC address and spoofs it onto the Wi-Fi station interface *before* it ever scans or joins a network.
+
+- Random MAC generated from hardware entropy (`esp_random`)
+- Locally-administered bit forced on, multicast bit forced off — so it looks like a normal (if anonymous) device, not garbage traffic
+- Applied automatically at startup, no command needed
+- New MAC printed to serial so you know who you're pretending to be
+
+Translation: every session, CORNTENNA shows up to the network as a stranger. No persistent hardware fingerprint tying scans back to your device over time.
+
+```
+>> Generate random Mac: 02:4F:A1:9B:2C:E7
+New MAC: 02:4F:A1:9B:2C:E7
+```
+
+Everything else — device discovery, port scanning, fingerprinting, the terminal itself — works exactly like v1. This release is about *how CORNTENNA shows up*, not what it does once it's there.
+
 ---
 
 ## Features
+
+### 🎭 Identity Spoofing
+
+- Randomized MAC on every boot
+- Locally-administered, non-multicast address generation
+- No persistent hardware identity across sessions
 
 ### 📡 Wireless Recon
 
@@ -54,7 +80,7 @@ CORNTENNA follows it.
 
 Scans common services including:
 
-```text
+```
 21   FTP
 22   SSH
 23   Telnet
@@ -97,7 +123,7 @@ Recognizes hardware vendors including:
 
 ## Terminal Commands
 
-```text
+```
 WIFI         Scan and connect
 STATUS       Display connection info
 SCAN         Discover devices
@@ -107,12 +133,21 @@ CLEAR        Clear discovered devices
 PING         Test console response
 ```
 
+MAC randomization is automatic — it happens at boot, no command required.
+
 ---
 
 ## Example Session
 
-```text
->> WIFI
+```
+===================================================
+                    CORNTENNA
+===================================================
+
+>> Generate random Mac: 02:4F:A1:9B:2C:E7
+New MAC: 02:4F:A1:9B:2C:E7
+
+>> Scanning for networks....
 
 [1] CoffeeShop_WiFi
 [2] Home_Network
@@ -155,7 +190,7 @@ IP Address : 192.0.2.101
 
 ## Hardware
 
-```text
+```
 ESP32 Development Board
 USB Cable
 Serial Terminal
@@ -173,19 +208,19 @@ Questionable Sleep Schedule
 
 ### Libraries
 
-```cpp
+```
 WiFi.h
 esp_wifi.h
+esp_random.h
 WiFiUdp.h
 lwip/etharp.h
 lwip/netif.h
 lwip/tcpip.h
 ```
 
-
 Open in Arduino IDE.
 
-```text
+```
 Board: ESP32 Dev Module
 Baud: 115200
 ```
@@ -197,6 +232,10 @@ Upload.
 Observe.
 
 ---
+
+## Roadmap Notes
+
+MAC spoofing currently applies to Station (STA) mode only. AP mode spoofing is scaffolded in but commented out — flip it on if you're running CORNTENNA as an access point too.
 
 ---
 
@@ -214,20 +253,20 @@ Not because we want to break things.
 
 Because we want to understand them.
 
+And now, we'd rather do it without leaving our name on the guestbook.
+
 ---
 
 ## Legal
 
 Only scan networks you own or have permission to analyze.
 
+MAC randomization is for privacy and anonymity during authorized testing — not for evading detection on networks you don't have permission to be on.
+
 Don't be the reason your ISP sends weird emails.
 
 ---
 
-<div align="center">
-
-### WE ARE ALL JUST DEVICES ON SOMEBODY ELSE'S NETWORK.
+### WE ARE ALL JUST DEVICES ON SOMEBODY ELSE'S NETWORK. NONE OF US ARE WHO WE SAY WE ARE.
 
 🌽
-
-</div>
